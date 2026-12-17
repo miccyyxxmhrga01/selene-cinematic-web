@@ -1,0 +1,19 @@
+{
+  "name": "selene-lunar-atlas",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base=./",
+    "preview": "vite preview",
+    "standalone": "node scripts/standalone.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/libre-caslon-display": "^5.3.1"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
+  }
+}

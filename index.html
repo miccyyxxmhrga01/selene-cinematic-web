@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080807">
+    <title>Selene — Lunar Atlas</title>
+    <meta name="description" content="Turn a three-dimensional Moon, follow the phases of a lunar month and find the six Apollo landing sites.">
+    <link rel="icon" href="./src/assets/mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./src/style.css">
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body>
+    <main class="atlas" data-scene="overview" aria-label="Lunar Atlas">
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <div class="world">
+        <div class="aura"></div>
+        <div class="orbit behind"></div>
+        <div class="globe" role="img" aria-label="The Moon, lit from the upper right">
+          <canvas id="moon"></canvas>
+          <div class="pin" hidden><span></span></div>
+        </div>
+        <div class="orbit front"><i></i><b></b></div>
+        <div class="glint"></div>
+      </div>
+      <div class="vignette"></div>
+      <header>
+        <a class="brand" href="#overview" aria-label="Selene home">
+          <svg viewBox="0 0 44 44" aria-hidden="true">
+            <path d="M31 3A20 20 0 1 0 42 27 17.8 17.8 0 1 1 31 3Z"/>
+            <path d="M30 8Q31 17 40 18Q31 19 30 28Q29 19 20 18Q29 17 30 8Z"/>
+          </svg>
+          Selene
+        </a>
+        <nav id="chapters" aria-label="Chapters">
+          <a href="#overview" aria-current="page">Overview</a>
+          <a href="#surface">Surface</a>
+          <a href="#phases">Phases</a>
+          <a href="#landings">Landings</a>
+        </nav>
+        <div class="tools">
+          <button class="sound" aria-label="Ambient sound" aria-pressed="false">
+            <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="sound-label">Sound off</span>
+          </button>
+          <button class="fullscreen" aria-label="Enter fullscreen" title="Enter fullscreen">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="expand" d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/>
+              <path class="shrink" d="M9 3v6H3m12-6v6h6M9 21v-6H3m12 0h-6v6"/>
+            </svg>
+          </button>
+          <button class="menu" aria-label="Open chapters" aria-expanded="false" aria-controls="chapters"><i></i><i></i></button>
+        </div>
+      </header>
+
+      <div class="pages">
+        <section id="overview" class="active" aria-label="Overview">
+          <div class="intro">
+            <svg class="cycle" viewBox="0 0 192 18" aria-hidden="true">
+              <circle cx="8" cy="9" r="7.3" fill="none" stroke="currentColor"/>
+              <path d="M37 1.7a7.3 7.3 0 0 1 0 14.6c5.6-2.4 5.6-12.2 0-14.6Z"/>
+              <path d="M66 1.7a7.3 7.3 0 0 1 0 14.6Z"/>
+              <circle cx="95" cy="9" r="8.3"/>
+              <path d="M124 1.7a7.3 7.3 0 0 0 0 14.6Z"/>
+              <path d="M153 1.7a7.3 7.3 0 0 0 0 14.6c-5.6-2.4-5.6-12.2 0-14.6Z"/>
+              <circle cx="182" cy="9" r="7.3" fill="none" stroke="currentColor"/>
+            </svg>
+            <h1>Lunar Atlas</h1>
+            <p>Explore the Moon’s ancient terrain, follow its changing light and find the footprints we left behind.</p>
+            <a href="#surface" class="begin">
+              <span><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 13h21m-8-8 8 8-8 8"/></svg></span>
+              Begin exploration
+            </a>
+          </div>
+        </section>
+        <section id="surface" aria-label="Surface" inert>
+          <div class="copy">
+            <div class="caption"></div>
+            <h2></h2>
+            <p></p>
+            <div class="choices" role="group" aria-label="View a hemisphere"></div>
+          </div>
+        </section>
+        <section id="phases" aria-label="Phases" inert>
+          <div class="copy">
+            <div class="caption"></div>
+            <h2></h2>
+            <p></p>
+            <div class="choices" role="group" aria-label="Choose a lunar phase"></div>
+          </div>
+        </section>
+        <section id="landings" aria-label="Landings" inert>
+          <div class="copy">
+            <div class="caption"></div>
+            <h2></h2>
+            <p></p>
+            <div class="choices" role="group" aria-label="Select an Apollo mission"></div>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <div class="pagination">
+          <span class="current">01</span>
+          <div class="track"><span></span></div>
+          <span>04</span>
+        </div>
+        <div class="hint">
+          <svg viewBox="0 0 32 20" aria-hidden="true"><path d="m6 6-4 4 4 4m20-8 4 4-4 4M2 10h28"/></svg>
+          Drag to rotate
+        </div>
+        <div class="step">
+          <button aria-label="Previous chapter" data-step="-1">
+            <svg viewBox="0 0 28 20" aria-hidden="true"><path d="M26 10H2m8-8-8 8 8 8"/></svg>
+          </button>
+          <button aria-label="Next chapter" data-step="1">
+            <svg viewBox="0 0 28 20" aria-hidden="true"><path d="M2 10h24m-8-8 8 8-8 8"/></svg>
+          </button>
+        </div>
+      </footer>
+      <div role="status" class="status"></div>
+    </main>
+  </body>
+</html>
